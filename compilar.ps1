@@ -11,6 +11,7 @@ $args = @(
     '/reference:System.Management.dll'
 )
 if (-not $SinAdmin) { $args += "/win32manifest:$PSScriptRoot\app.manifest" }
+if (Test-Path "$PSScriptRoot\icono.ico") { $args += "/win32icon:$PSScriptRoot\icono.ico" }
 $args += @("/out:$PSScriptRoot\RAMliberation.exe", "$PSScriptRoot\RAMliberation.cs")
 
 & $csc @args

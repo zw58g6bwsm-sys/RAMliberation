@@ -353,6 +353,7 @@ sealed class RamForm : Form
         Font = new Font("Segoe UI", 9);
         BackColor = colBg;
         ForeColor = colText;
+        try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
         BuildUi();
 
