@@ -2,6 +2,12 @@
 
 Inspector de memoria para Windows inspirado en [RAMMap](https://learn.microsoft.com/sysinternals/downloads/rammap) de Sysinternals, hecho en C# + WinForms (sin dependencias) y también disponible en PowerShell.
 
+## Descarga
+
+- **Código fuente (ZIP):** [RAMliberation-main.zip](https://github.com/zw58g6bwsm-sys/RAMliberation/archive/refs/heads/main.zip), o clona el repositorio:
+  `git clone https://github.com/zw58g6bwsm-sys/RAMliberation.git`
+- **Ejecutable compilado:** `RAMliberation.exe` está disponible en [Releases](https://github.com/zw58g6bwsm-sys/RAMliberation/releases). También puedes compilarlo tú mismo con `.\compilar.ps1`.
+
 ## Uso
 
 - Doble clic en `RAMliberation.exe` (versión C# compilada; pide UAC), o
