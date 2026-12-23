@@ -1,12 +1,17 @@
 # RAMliberation
 
-Inspector de memoria para Windows inspirado en [RAMMap](https://learn.microsoft.com/sysinternals/downloads/rammap) de Sysinternals, hecho en PowerShell + WinForms (sin dependencias).
+Inspector de memoria para Windows inspirado en [RAMMap](https://learn.microsoft.com/sysinternals/downloads/rammap) de Sysinternals, hecho en C# + WinForms (sin dependencias) y también disponible en PowerShell.
 
 ## Uso
 
-- Doble clic en `Iniciar.vbs` (pide UAC y arranca como administrador, sin ventana de consola), o
+- Doble clic en `RAMliberation.exe` (versión C# compilada; pide UAC), o
+- Doble clic en `Iniciar.vbs` (versión PowerShell; pide UAC y arranca como administrador, sin ventana de consola), o
 - `powershell -ExecutionPolicy Bypass -File RAMliberation.ps1`
-- Modo consola (sin interfaz): `powershell -ExecutionPolicy Bypass -File RAMliberation.ps1 -Consola`
+- Modo consola (sin interfaz): `RAMliberation.exe -Consola` o `powershell -ExecutionPolicy Bypass -File RAMliberation.ps1 -Consola`
+
+## Compilar
+
+`.\compilar.ps1` genera `RAMliberation.exe` desde `RAMliberation.cs` con el compilador `csc.exe` incluido en Windows (parámetro `-SinAdmin` para compilar sin pedir UAC al abrir).
 
 ## Variante HUD (`Iniciar-HUD.vbs`)
 
