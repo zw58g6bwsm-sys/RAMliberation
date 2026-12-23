@@ -1,0 +1,44 @@
+# RAMliberation
+
+Inspector de memoria para Windows inspirado en [RAMMap](https://learn.microsoft.com/sysinternals/downloads/rammap) de Sysinternals, hecho en PowerShell + WinForms (sin dependencias).
+
+## Uso
+
+- Doble clic en `Iniciar.vbs` (pide UAC y arranca como administrador, sin ventana de consola), o
+- `powershell -ExecutionPolicy Bypass -File RAMliberation.ps1`
+- Modo consola (sin interfaz): `powershell -ExecutionPolicy Bypass -File RAMliberation.ps1 -Consola`
+
+## Variante HUD (`Iniciar-HUD.vbs`)
+
+Versión flotante, semitransparente y minimalista de solo lectura:
+
+- Ventana sin bordes, esquinas redondeadas, siempre visible (topmost).
+- Opacidad 88 % por defecto, ajustable con `+` / `-` (del 25 % al 100 %).
+- `esc` cierra; se puede arrastrar desde cualquier punto.
+- Muestra uso de memoria, barra de composición, 6 métricas y número de procesos.
+
+## Qué muestra
+
+**Pestaña Resumen** (se actualiza cada 2,5 s)
+- Barra de composición de memoria física: en uso, modificada, en espera (standby) y libre/zero.
+- Memoria física total, en uso, disponible, standby, modificada, libre, caché del sistema.
+- Commit usado y límite de commit.
+- Pool paginado y no paginado.
+- Porcentaje de uso.
+
+**Pestaña Procesos**
+- Todos los procesos ordenados por working set: WS, memoria privada, paginado, CPU y prioridad.
+- Filtro por nombre o PID. Se puede pausar la auto-actualización para ordenar/explorar.
+
+**Pestaña Acciones** (requieren administrador)
+- Vaciar lista standby (equivale a *Empty Standby List* de RAMMap).
+- Vaciar lista de páginas modificadas (las escribe a disco).
+- Vaciar working sets de todos los procesos.
+
+## Diferencias con RAMMap
+
+RAMMap muestra además el detalle a nivel de páginas físicas (file summary, priority summary, físicas por archivo...), lo que requiere APIs nativas profundas. RAMliberation cubre el uso práctico: composición de memoria, procesos y liberación de listas, usando contadores de rendimiento de Windows y `NtSetSystemInformation`.
+
+## Requisitos
+
+Windows 10/11 con PowerShell 5.1 (incluido de serie). No requiere instalación.
